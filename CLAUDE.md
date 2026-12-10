@@ -1,7 +1,10 @@
+<!-- lex: собран из ~/.claude/codex/manifest/git-sc2kit-CLAUDE.md.yaml. Правь фрагменты в ~/.claude/codex/frag и запусти `lex build --codex ~/.claude/codex`; правку прямо в этом файле перенеси во фрагменты: `lex absorb --codex ~/.claude/codex <этот файл>` -->
 # sc2kit
 
-Go library for StarCraft II bots: client, game loop and lazily parsed observation over the official protocol; goal and status — `README.md`. Public, MIT: nothing personal and no names or data of work (client) projects (decisions `public-repo-names`).
+Go-библиотека для ботов StarCraft II: клиент, игровой цикл и наблюдение с ленивым разбором поверх официального протокола. Цель и состояние — `README.md`. Репозиторий публичный, MIT: ничего личного, имён и данных рабочих (клиентских) проектов в нём быть не должно (decisions `public-repo-names`).
 
-- `api/` is generated from `proto/` (pinned upstream commit in `proto/UPSTREAM`): change `proto/` and run `make generate`, never edit `api/` by hand.
-- Consumers — the other `go.mod` files in `~/git` that require `github.com/aiseeq/sc2kit` (`grep -l aiseeq/sc2kit ~/git/*/go.mod`). There are no tags: they take the latest commit as a pseudo-version on their own `graft commit` (`modules.latest`). A change of the public API — check that they build.
+- `api/` генерируется из `proto/` (коммит upstream закреплён в `proto/UPSTREAM`): правь `proto/` и запускай `graft generate`, `api/` руками не правь.
+  Зачем: правка `api/` не теряется при следующей генерации
+- Потребители — остальные `go.mod` в `~/git`, которым нужен `github.com/aiseeq/sc2kit` (`grep -l aiseeq/sc2kit ~/git/*/go.mod`). Тегов нет: последний коммит они берут псевдоверсией при своём `graft commit` (`modules.latest`). Меняешь публичный API — проверь, что они собираются.
+  Зачем: правка публичного API не ломает ботов, которые берут последний коммит
 - Trunk `main`.
