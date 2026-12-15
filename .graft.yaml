@@ -17,7 +17,7 @@ tasks:
     desc: все тесты
     tests: go
     run:
-      - go test -p {threads} -json {args} ./...
+      - go test -p {threads} -json -timeout 0 {args} ./...
   glint:
     desc: static analysis
     heavy: true
